@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ExamPro - Results</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#eff6ff}
+nav{background:#1e3a8a;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;margin-left:18px;font-weight:bold}
+nav a:hover{color:#facc15}
+.container{max-width:900px;margin:35px auto;padding:0 20px;text-align:center}
+h1{color:#1e3a8a;margin-bottom:20px}
+#search{width:100%;max-width:500px;padding:13px;border:1px solid #ccc;border-radius:25px;margin-bottom:25px}
+table{width:100%;background:#fff;border-collapse:collapse;border-radius:12px;overflow:hidden;box-shadow:0 4px 15px #0002}
+th{background:#1e3a8a;color:#fff;padding:14px}
+td{padding:13px;border-bottom:1px solid #eee;color:#333}
+.pass{color:green;font-weight:bold}
+footer{background:#111827;color:#fff;text-align:center;padding:20px;margin-top:45px}
+</style>
+</head>
+<body>
+<nav>
+<h2>📝 ExamPro</h2>
+<div>
+<a href="index.html">Home</a>
+<a href="exams.html">Exams</a>
+<a href="results.html">Results</a>
+<a href="students.html">Students</a>
+<a href="login.html">Login</a>
+</div>
+</nav>
+
+<div class="container">
+<h1>🏆 Exam Results</h1>
+<input id="search" placeholder="🔍 Search student name..." onkeyup="searchResult()">
+<table>
+<tr><th>Roll No</th><th>Student</th><th>Subject</th><th>Marks</th><th>Grade</th><th>Status</th></tr>
+<tr class="row"><td>101</td><td>Priya</td><td>Computer Science</td><td>95</td><td>A+</td><td class="pass">Pass</td></tr>
+<tr class="row"><td>102</td><td>Arun</td><td>Mathematics</td><td>88</td><td>A</td><td class="pass">Pass</td></tr>
+<tr class="row"><td>103</td><td>Divya</td><td>Physics</td><td>92</td><td>A+</td><td class="pass">Pass</td></tr>
+<tr class="row"><td>104</td><td>Karthik</td><td>Chemistry</td><td>85</td><td>A</td><td class="pass">Pass</td></tr>
+<tr class="row"><td>105</td><td>Sneha</td><td>English</td><td>90</td><td>A+</td><td class="pass">Pass</td></tr>
+<tr class="row"><td>106</td><td>Vijay</td><td>Social Science</td><td>82</td><td>B+</td><td class="pass">Pass</td></tr>
+</table>
+</div>
+
+<footer>© 2026 ExamPro | Exam Management System</footer>
+<script>
+function searchResult(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.row').forEach(row=>{
+row.style.display=row.innerText.toLowerCase().includes(q)?'':'none';
+});
+}
+</script>
+</body>
+</html>
