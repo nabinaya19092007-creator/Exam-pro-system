@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ExamPro - Students</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#eff6ff}
+nav{background:#1e3a8a;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;margin-left:18px;font-weight:bold}
+nav a:hover{color:#facc15}
+.container{max-width:1100px;margin:35px auto;padding:0 20px;text-align:center}
+h1{color:#1e3a8a;margin-bottom:20px}
+#search{width:100%;max-width:500px;padding:13px;border:1px solid #ccc;border-radius:25px;margin-bottom:30px}
+.grid{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
+.card{background:#fff;width:280px;padding:28px;border-radius:16px;box-shadow:0 4px 15px #0002}
+.card h2{font-size:50px;margin-bottom:12px}
+.card h3{color:#1e3a8a;margin-bottom:10px}
+.card p{color:#555;margin:6px 0}
+.badge{display:inline-block;background:#dbeafe;color:#1e3a8a;padding:5px 14px;border-radius:15px;font-weight:bold;margin-top:10px}
+footer{background:#111827;color:#fff;text-align:center;padding:20px;margin-top:45px}
+</style>
+</head>
+<body>
+<nav>
+<h2>📝 ExamPro</h2>
+<div>
+<a href="index.html">Home</a>
+<a href="exams.html">Exams</a>
+<a href="results.html">Results</a>
+<a href="students.html">Students</a>
+<a href="login.html">Login</a>
+</div>
+</nav>
+
+<div class="container">
+<h1>👩‍🎓 Student Details</h1>
+<input id="search" placeholder="🔍 Search student..." onkeyup="searchStudent()">
+<div class="grid">
+<div class="card"><h2>👩</h2><h3>Priya</h3><p>Roll No: 101</p><p>Class: 12-A</p><span class="badge">Computer Science</span></div>
+<div class="card"><h2>👨</h2><h3>Arun</h3><p>Roll No: 102</p><p>Class: 12-A</p><span class="badge">Mathematics</span></div>
+<div class="card"><h2>👩</h2><h3>Divya</h3><p>Roll No: 103</p><p>Class: 12-B</p><span class="badge">Physics</span></div>
+<div class="card"><h2>👨</h2><h3>Karthik</h3><p>Roll No: 104</p><p>Class: 12-B</p><span class="badge">Chemistry</span></div>
+<div class="card"><h2>👩</h2><h3>Sneha</h3><p>Roll No: 105</p><p>Class: 12-A</p><span class="badge">English</span></div>
+<div class="card"><h2>👨</h2><h3>Vijay</h3><p>Roll No: 106</p><p>Class: 12-C</p><span class="badge">Social Science</span></div>
+</div>
+</div>
+
+<footer>© 2026 ExamPro | Exam Management System</footer>
+<script>
+function searchStudent(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(q)?'':'none';
+});
+}
+</script>
+</body>
+</html>
