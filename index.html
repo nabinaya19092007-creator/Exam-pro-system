@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ExamPro - Examination Management System</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{display:flex;background:#FFF5F5}
+.sidebar{width:230px;height:100vh;background:#DC2626;color:#fff;position:fixed;padding:20px}
+.sidebar h2{margin-bottom:25px}
+.sidebar a{display:block;color:#fff;text-decoration:none;padding:12px;margin:5px 0;border-radius:8px;cursor:pointer}
+.sidebar a:hover{background:#991B1B}
+.main{margin-left:230px;width:100%;padding:25px}
+.top{background:#fff;padding:18px;border-radius:12px;margin-bottom:20px;box-shadow:0 2px 8px #ddd}
+.section{display:none}.section.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
+.card{background:#fff;padding:25px;border-radius:12px;box-shadow:0 2px 8px #ddd;text-align:center}
+.card h1{color:#DC2626}
+.box{background:#fff;padding:20px;border-radius:12px;margin-top:20px;box-shadow:0 2px 8px #ddd}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+th{background:#DC2626;color:#fff;padding:12px}td{padding:12px;border-bottom:1px solid #eee;text-align:center}
+input,select{padding:11px;margin:6px;border:1px solid #ccc;border-radius:8px}
+button{background:#DC2626;color:#fff;border:0;padding:11px 20px;border-radius:8px;cursor:pointer}
+.pass{color:green;font-weight:bold}.fail{color:red;font-weight:bold}
+@media(max-width:700px){.sidebar{width:70px}.sidebar a,.sidebar h2{font-size:12px}.main{margin-left:70px}}
+</style>
+</head>
+<body>
+<div class="sidebar">
+<h2>📝 ExamPro</h2>
+<a onclick="show('dashboard')">🏠 Dashboard</a>
+<a onclick="show('exams')">📅 Exam Scheduling</a>
+<a onclick="show('subjects')">📚 Subjects</a>
+<a onclick="show('hallticket')">🎫 Hall Ticket</a>
+<a onclick="show('online')">💻 Online Exam</a>
+<a onclick="show('answer')">📄 Answer Sheet</a>
+<a onclick="show('results')">🏆 Results</a>
+<a onclick="show('marksheet')">📜 Marksheet</a>
+<a onclick="show('reports')">📊 Reports</a>
+<a onclick="show('login')">🔐 Login</a>
+</div>
+
+<div class="main">
+<div class="top"><h2>Examination Management System</h2><p>Welcome Admin | Academic Year 2026-27</p></div>
+
+<div id="dashboard" class="section active">
+<div class="cards">
+<div class="card"><h1>25</h1><p>Total Exams</p></div>
+<div class="card"><h1>1250</h1><p>Students</p></div>
+<div class="card"><h1>40</h1><p>Subjects</p></div>
+<div class="card"><h1>92%</h1><p>Pass Percentage</p></div>
+</div>
+<div class="box"><h3>Upcoming Exams</h3>
+<table><tr><th>Exam</th><th>Subject</th><th>Date</th><th>Time</th></tr>
+<tr><td>Mid-Term</td><td>Mathematics</td><td>20-12-2026</td><td>10:00 AM</td></tr>
+<tr><td>Final</td><td>Computer Science</td><td>05-01-2027</td><td>10:00 AM</td></tr>
+<tr><td>Practical</td><td>Physics Lab</td><td>08-01-2027</td><td>02:00 PM</td></tr>
+</table></div></div>
+
+<div id="exams" class="section"><div class="box"><h3>Exam Scheduling</h3>
+<input id="ename" placeholder="Exam Name"><input id="esub" placeholder="Subject">
+<input type="date" id="edate"><button onclick="addExam()">Add Exam</button>
+<table id="examTable"><tr><th>Exam</th><th>Subject</th><th>Date</th><th>Type</th><th>Hall</th></tr>
+<tr><td>Mid-Term</td><td>Mathematics</td><td>20-12-2026</td><td>Written</td><td>Hall A</td></tr>
+<tr><td>Final</td><td>English</td><td>06-01-2027</td><td>Written</td><td>Hall B</td></tr>
+<tr><td>Quiz</td><td>General Knowledge</td><td>22-12-2026</td><td>Online</td><td>Lab 1</td></tr>
+</table></div></div>
+
+<div id="subjects" class="section"><div class="box"><h3>Subject Management</h3>
+<table><tr><th>Code</th><th>Subject</th><th>Department</th><th>Credits</th><th>Max Marks</th></tr>
+<tr><td>CS101</td><td>Computer Science</td><td>CSE</td><td>4</td><td>100</td></tr>
+<tr><td>MA101</td><td>Mathematics</td><td>Maths</td><td>4</td><td>100</td></tr>
+<tr><td>PH101</td><td>Physics</td><td>Science</td><td>3</td><td>100</td></tr>
+<tr><td>EN101</td><td>English</td><td>English</td><td>3</td><td>100</td></tr>
+</table></div></div>
+
+<div id="hallticket" class="section"><div class="box"><h3>Hall Ticket Generation</h3>
+<input id="sname" placeholder="Student Name"><input id="roll" placeholder="Roll Number">
+<button onclick="hall()">Generate Hall Ticket</button><div id="hallOut" class="box"></div></div></div>
+
+<div id="online" class="section"><div class="box"><h3>Online Exam - Quiz</h3>
+<p><b>1. HTML full form?</b></p>
+<label><input type="radio" name="q1" value="1">Hyper Text Markup Language</label><br>
+<label><input type="radio" name="q1" value="0">High Text Machine Language</label>
+<p style="margin-top:15px"><b>2. CSS use?</b></p>
+<label><input type="radio" name="q2" value="1">Styling Webpage</label><br>
+<label><input type="radio" name="q2" value="0">Database</label><br><br>
+<button onclick="quiz()">Submit Exam</button><h3 id="score"></h3></div></div>
+
+<div id="answer" class="section"><div class="box"><h3>Answer Sheet Evaluation</h3>
+<table><tr><th>Student</th><th>Subject</th><th>Evaluator</th><th>Marks</th><th>Status</th></tr>
+<tr><td>Abinaya</td><td>Computer Science</td><td>Dr. Priya</td><td>95</td><td class="pass">Evaluated</td></tr>
+<tr><td>Arun Kumar</td><td>Mathematics</td><td>Prof. Raj</td><td>88</td><td class="pass">Evaluated</td></tr>
+<tr><td>Priya Devi</td><td>Physics</td><td>Dr. Meena</td><td>-</td><td>Pending</td></tr>
+</table></div></div>
+
+<div id="results" class="section"><div class="box"><h3>Result Processing</h3>
+<table><tr><th>Student</th><th>Roll No</th><th>Total</th><th>Percentage</th><th>Result</th></tr>
+<tr><td>Abinaya</td><td>CS001</td><td>475/500</td><td>95%</td><td class="pass">Distinction</td></tr>
+<tr><td>Arun Kumar</td><td>CS002</td><td>430/500</td><td>86%</td><td class="pass">Merit</td></tr>
+<tr><td>Priya Devi</td><td>CS003</td><td>390/500</td><td>78%</td><td class="pass">Passed</td></tr>
+<tr><td>John Smith</td><td>CS004</td><td>210/500</td><td>42%</td><td class="fail">Failed</td></tr>
+</table></div></div>
+
+<div id="marksheet" class="section"><div class="box"><h3>Marksheet - Abinaya (CS001)</h3>
+<table><tr><th>Subject</th><th>Marks</th><th>Grade</th></tr>
+<tr><td>Computer Science</td><td>98</td><td>A+</td></tr>
+<tr><td>Mathematics</td><td>95</td><td>A+</td></tr>
+<tr><td>Physics</td><td>92</td><td>A</td></tr>
+<tr><td>English</td><td>95</td><td>A+</td></tr>
+<tr><td>Chemistry</td><td>95</td><td>A+</td></tr></table>
+<h3 style="margin-top:15px">Total: 475/500 | 95% | Distinction</h3>
+<button onclick="window.print()">Print Marksheet</button></div></div>
+
+<div id="reports" class="section"><div class="box"><h3>Reports & Merit List</h3>
+<table><tr><th>Rank</th><th>Student</th><th>Percentage</th></tr>
+<tr><td>🥇 1</td><td>Abinaya</td><td>95%</td></tr>
+<tr><td>🥈 2</td><td>Arun Kumar</td><td>86%</td></tr>
+<tr><td>🥉 3</td><td>Priya Devi</td><td>78%</td></tr></table>
+<p style="margin-top:15px">Pass Percentage: <b>92%</b> | Total Students: <b>1250</b></p></div></div>
+
+<div id="login" class="section"><div class="box"><h3>Login / Register</h3>
+<input placeholder="Email"><input type="password" placeholder="Password">
+<select><option>Admin</option><option>Faculty</option><option>Student</option></select>
+<button onclick="alert('Login Successful!')">Login</button>
+<button onclick="alert('Registered Successfully!')">Register</button></div></div>
+
+</div>
+<script>
+function show(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function addExam(){let t=document.getElementById('examTable');let r=t.insertRow();r.innerHTML=`<td>${ename.value}</td><td>${esub.value}</td><td>${edate.value}</td><td>Written</td><td>Hall A</td>`;alert('Exam Added!')}
+function hall(){hallOut.innerHTML=`<h3>🎫 HALL TICKET</h3><p>Name: <b>${sname.value}</b></p><p>Roll No: <b>${roll.value}</b></p><p>Exam: Final Examination</p><p>Hall: Hall A | Seat: 25</p>`}
+function quiz(){let s=0;document.querySelectorAll('input[type=radio]:checked').forEach(x=>s+=+x.value);score.innerText='Your Score: '+s+' / 2'}
+</script>
+</body>
+</html>
