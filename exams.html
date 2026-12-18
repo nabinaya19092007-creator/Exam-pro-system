@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ExamPro - Exams</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#eff6ff}
+nav{background:#1e3a8a;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;margin-left:18px;font-weight:bold}
+nav a:hover{color:#facc15}
+.container{max-width:1100px;margin:35px auto;padding:0 20px;text-align:center}
+h1{color:#1e3a8a;margin-bottom:20px}
+#search{width:100%;max-width:500px;padding:13px;border:1px solid #ccc;border-radius:25px;margin-bottom:30px}
+.grid{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
+.card{background:#fff;width:300px;padding:28px;border-radius:16px;box-shadow:0 4px 15px #0002;text-align:left}
+.card h2{font-size:42px;margin-bottom:12px}
+.card h3{color:#1e3a8a;margin-bottom:10px}
+.card p{color:#555;margin:6px 0}
+.badge{display:inline-block;background:#dbeafe;color:#1e3a8a;padding:5px 14px;border-radius:15px;font-weight:bold;margin-top:10px}
+button{background:#2563eb;color:#fff;border:none;padding:11px 22px;border-radius:22px;font-weight:bold;cursor:pointer;margin-top:15px}
+button:hover{background:#1e3a8a}
+footer{background:#111827;color:#fff;text-align:center;padding:20px;margin-top:45px}
+</style>
+</head>
+<body>
+<nav>
+<h2>📝 ExamPro</h2>
+<div>
+<a href="index.html">Home</a>
+<a href="exams.html">Exams</a>
+<a href="results.html">Results</a>
+<a href="students.html">Students</a>
+<a href="login.html">Login</a>
+</div>
+</nav>
+
+<div class="container">
+<h1>📚 Upcoming Exams</h1>
+<input id="search" placeholder="🔍 Search subject..." onkeyup="searchExam()">
+<div class="grid">
+<div class="card"><h2>💻</h2><h3>Computer Science</h3><p>📅 20 Dec 2026</p><p>⏰ 10:00 AM</p><p>🏫 Hall A</p><span class="badge">100 Marks</span><br><button onclick="register('Computer Science')">Register</button></div>
+<div class="card"><h2>➗</h2><h3>Mathematics</h3><p>📅 21 Dec 2026</p><p>⏰ 10:00 AM</p><p>🏫 Hall B</p><span class="badge">100 Marks</span><br><button onclick="register('Mathematics')">Register</button></div>
+<div class="card"><h2>🔬</h2><h3>Physics</h3><p>📅 22 Dec 2026</p><p>⏰ 2:00 PM</p><p>🏫 Hall A</p><span class="badge">100 Marks</span><br><button onclick="register('Physics')">Register</button></div>
+<div class="card"><h2>🧪</h2><h3>Chemistry</h3><p>📅 23 Dec 2026</p><p>⏰ 10:00 AM</p><p>🏫 Hall C</p><span class="badge">100 Marks</span><br><button onclick="register('Chemistry')">Register</button></div>
+<div class="card"><h2>📖</h2><h3>English</h3><p>📅 24 Dec 2026</p><p>⏰ 2:00 PM</p><p>🏫 Hall B</p><span class="badge">100 Marks</span><br><button onclick="register('English')">Register</button></div>
+<div class="card"><h2>🌍</h2><h3>Social Science</h3><p>📅 26 Dec 2026</p><p>⏰ 10:00 AM</p><p>🏫 Hall A</p><span class="badge">100 Marks</span><br><button onclick="register('Social Science')">Register</button></div>
+</div>
+</div>
+
+<footer>© 2026 ExamPro | Exam Management System</footer>
+<script>
+function register(subject){alert(subject+' Exam Registered ✅');window.location.href='login.html';}
+function searchExam(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.card').forEach(card=>{card.style.display=card.innerText.toLowerCase().includes(q)?'':'none';});}
+</script>
+</body>
+</html>
